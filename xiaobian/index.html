@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小編人生模擬器｜CCT</title>
+<meta name="description" content="便利貼上的密碼、第十版修改、LOGO 再大一點。從實習小編到行銷總監，還是被演算法打趴？5 分鐘玩完 36 個月的小編人生，13 種結局等你收集。免費、免註冊。">
+<!-- 分享預覽（文案：行銷部 T112616595fb3，見 ../marketing.md） -->
+<meta property="og:title" content="小編人生模擬器：你會爬到總監，還是被演算法打趴？">
+<meta property="og:description" content="5 分鐘玩完 36 個月的小編人生。LOGO 再大一點、第十版修改、深夜 11:47 的參考影片……13 種結局，你是哪一種小編？免費、免註冊。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCT">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小編人生模擬器：你會爬到總監，還是被演算法打趴？">
+<meta name="twitter:description" content="5 分鐘玩完 36 個月的小編人生，13 種結局，你是哪一種小編？">
+<!-- seo:start（網址佔位由 deploy.sh 換成正式網址，見 ventures/_shared/DEPLOY.md） -->
+<link rel="canonical" href="https://cct-tw.github.io/xiaobian/">
+<meta property="og:url" content="https://cct-tw.github.io/xiaobian/">
+<meta property="og:image" content="https://cct-tw.github.io/assets/og/xiaobian.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小編人生模擬器｜CCT">
+<meta name="twitter:image" content="https://cct-tw.github.io/assets/og/xiaobian.png">
+<!-- seo:end -->
+<meta name="theme-color" content="#9a3412">
+<link rel="stylesheet" href="style.css">
+<script>window.__xbErrors=[];addEventListener("error",function(e){window.__xbErrors.push(String(e.message||e))});</script>
+</head>
+<body>
+<main id="app">
+  <!-- 開場 -->
+  <section id="screen-title" class="screen">
+    <div class="hero">
+      <div class="hero-icon">📱</div>
+      <h1>小編人生模擬器</h1>
+      <p class="tagline">你是剛上任的實習小編，手上只有一張寫著密碼的便利貼。<br>36 個月後，你會坐上行銷總監的位子，還是被演算法打趴？</p>
+    </div>
+    <label class="field">你的名字<input id="in-name" maxlength="10" placeholder="小編" autocomplete="off"></label>
+    <label class="field">種子碼（同一個種子＝同一份人生，可留空）<input id="in-seed" maxlength="12" placeholder="隨機" autocomplete="off" autocapitalize="characters"></label>
+    <button id="btn-start" class="btn primary big">開始上班</button>
+    <button id="btn-collection" class="btn ghost">我的結局收集冊（<span id="col-count">0</span>/13）</button>
+    <p class="fineprint">純屬虛構。所有人物、品牌、平台皆為虛構或泛稱。<br>CCT｜Chin</p>
+  </section>
+
+  <!-- 遊戲 -->
+  <section id="screen-game" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-top"><span id="hud-month"></span><span id="hud-stage"></span></div>
+      <div id="stats" class="stats"></div>
+    </header>
+    <article class="event-card">
+      <div class="event-meta"><span id="ev-cat" class="tag"></span><span id="ev-month"></span></div>
+      <h2 id="ev-title"></h2>
+      <p id="ev-text"></p>
+      <div id="ev-choices" class="choices"></div>
+      <div id="ev-result" class="result" hidden>
+        <p id="res-text"></p>
+        <div id="res-delta" class="delta"></div>
+        <p id="res-promo" class="promo" hidden></p>
+        <button id="btn-next" class="btn primary">下個月</button>
+      </div>
+    </article>
+    <p class="seed-line">種子碼 <b id="hud-seed"></b></p>
+  </section>
+
+  <!-- 結局 -->
+  <section id="screen-end" class="screen" hidden>
+    <h2 class="end-head">你的小編人生結束了</h2>
+    <canvas id="card" width="1080" height="1350" aria-label="結果卡"></canvas>
+    <div class="end-actions">
+      <button id="btn-save" class="btn primary">存成圖片</button>
+      <button id="btn-copy" class="btn">複製分享文字</button>
+      <button id="btn-same" class="btn">用同一個種子再玩</button>
+      <button id="btn-again" class="btn">再玩一局（新人生）</button>
+    </div>
+    <p id="save-hint" class="hint" hidden>手機如果沒有自動下載：長按下面的圖片 →「儲存圖片」。</p>
+    <img id="card-img" alt="結果卡圖片" hidden>
+    <p id="share-preview" class="share-preview"></p>
+    <div class="more-games">
+      <h3>🎮 再玩一款</h3>
+      <div id="more-games" class="more-list"></div>
+    </div>
+    <div class="monetize">
+      <a id="lnk-r1" class="mon-card" target="_blank" rel="noopener">📅 <b>2027 小編行事曆</b><br><small>檔期、節日、梗都幫你排好了</small></a>
+      <a id="lnk-sponsor" class="mon-card" target="_blank" rel="noopener">☕ <b>請 Chin 喝杯咖啡</b><br><small>喜歡這個遊戲？贊助下一款</small></a>
+    </div>
+    <button id="btn-collection2" class="btn ghost">我的結局收集冊（<span id="col-count2">0</span>/13）</button>
+    <p class="fineprint">CCT｜Chin　純屬虛構，如有雷同，那就是小編的日常。</p>
+  </section>
+
+  <!-- 收集冊 -->
+  <section id="screen-collection" class="screen" hidden>
+    <h2>結局收集冊</h2>
+    <ul id="col-list" class="col-list"></ul>
+    <button id="btn-col-back" class="btn">返回</button>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

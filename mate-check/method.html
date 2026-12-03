@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計算方法與資料來源｜擇偶條件現實檢測器｜CCT</title>
+<meta name="description" content="擇偶條件現實檢測器的計算方法與資料來源：內政部人口統計、主計總處薪資資料、國健署身高資料，以及每個比例怎麼推估。">
+<meta property="og:title" content="計算方法與資料來源｜擇偶條件現實檢測器｜CCT">
+<meta property="og:description" content="擇偶條件現實檢測器用了哪些政府開放資料、怎麼算出比例？完整計算文件公開。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CCT">
+<meta property="og:locale" content="zh_TW">
+<!-- seo:start（網址佔位由 deploy.sh 換成正式網址，見 ventures/_shared/DEPLOY.md） -->
+<link rel="canonical" href="https://cct-tw.github.io/mate-check/method.html">
+<meta property="og:url" content="https://cct-tw.github.io/mate-check/method.html">
+<meta property="og:image" content="https://cct-tw.github.io/assets/og/mate-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="擇偶條件現實檢測器｜CCT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cct-tw.github.io/assets/og/mate-check.png">
+<!-- seo:end -->
+<style>
+body{margin:0;background:#f6f1e7;color:#1f1a14;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+main{max-width:860px;margin:0 auto;padding:16px}
+a{color:#b4235a;overflow-wrap:anywhere} pre{background:#fff;border:1px solid #e7e0d2;border-radius:10px;padding:12px;overflow:auto;font-size:.85rem}
+code{background:#fff;padding:0 4px;border-radius:4px;font-size:.9em}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:.88rem;margin:8px 0} th,td{border:1px solid #e7e0d2;padding:6px 8px;vertical-align:top} th{background:#fff}
+blockquote{margin:0;padding:6px 12px;border-left:4px solid #e7e0d2;color:#6b6257}
+.back{display:inline-block;margin:8px 0 16px}
+</style></head><body><main>
+<a class="back" href="index.html">← 回到擇偶條件現實檢測器</a>
+<p><small>以下是本站研究部的完整計算文件（由 method.md 自動產生）。所有計算都在你的瀏覽器裡完成，本站不收集你選的條件或任何個人資料。</small></p>
+<h1>擇偶條件現實檢測器：資料與計算方法（v1，2026-11-28）</h1>
+<blockquote>任務 T112707415a9e（研究部）。</blockquote>
+<blockquote>產出：<code>data.json</code>（前端直接讀取）、<code>build_data.py</code>（重新產生 data.json）、<code>calc.py</code>（參考實作，前端 JS 的結果要和它一致）、<code>raw/</code>（原始資料加總檔與加總腳本）。</blockquote>
+<h2>0. 結論（3 行）</h2>
+<ul><li>人口、婚姻、學歷、縣市用的是內政部 <b>114 年底的實際人口數</b>。四個條件來自同一張交叉表，彼此的相關性已經包含在數字裡，<b>不需要假設獨立</b>。</li><li>收入是<b>預估</b>：主計總處公布了 113 年「性別×年齡」「年齡×教育」的薪資中位數和全體的十分位，我們用這些數字推估每一格「年薪 ≥ 門檻」的比例，再乘上主計總處 113 年的就業率。</li><li>身高是<b>預估</b>：平均值用國健署 2017–2020 年的實測資料，標準差官方沒有公布，男性取 6.0 cm、女性取 5.5 cm，用常態分布近似。身高和其他條件假設互相獨立。</li></ul>
+<h2>1. 資料來源（每個欄位的出處與年份）</h2>
+<div class=tbl><table><tr><th>data.json 欄位</th><th>內容</th><th>出處</th><th>資料年份</th><th>授權</th><th>實際或預估</th></tr><tr><td><code>pop</code></td><td>20–64 歲現住人口，按縣市×性別×5 歲年齡組×婚姻×教育程度</td><td>S1 內政部戶政司「15歲以上現住人口按性別、年齡、婚姻狀況及教育程度分(含同婚)」 <a href="https://data.gov.tw/dataset/117988" target="_blank" rel="noopener">https://data.gov.tw/dataset/117988</a> ；檔案 <a href="https://www.ris.gov.tw/AS2/infocenter/opendata114Y051.zip" target="_blank" rel="noopener">https://www.ris.gov.tw/AS2/infocenter/opendata114Y051.zip</a></td><td>民國 114 年底（2025-12-31）</td><td>政府資料開放授權條款－第1版</td><td><b>實際</b>（戶籍登記數）</td></tr><tr><td><code>employment</code></td><td>就業率（就業者／民間人口），按性別×5 歲年齡組</td><td>S3 主計總處《113年人力資源調查統計年報》表8 勞參率、表19 失業率，並用表4、表11 交叉核對 <a href="https://www.stat.gov.tw/News_Content.aspx?n=4001&amp;s=234885" target="_blank" rel="noopener">https://www.stat.gov.tw/News_Content.aspx?n=4001&amp;s=234885</a></td><td>113 年（2024）全年平均</td><td>政府資料開放授權條款－第1版</td><td>官方統計（抽樣調查）；套用到戶籍人口屬<b>預估</b></td></tr><tr><td><code>income</code></td><td>就業者中全年總薪資 ≥ 門檻的比例，按性別×年齡×教育×門檻</td><td>S2 主計總處「113年工業及服務業受僱員工全年總薪資中位數及分布統計結果」：新聞稿表1、2、5 <a href="https://www.stat.gov.tw/News_Content.aspx?n=2716&amp;s=235514" target="_blank" rel="noopener">https://www.stat.gov.tw/News_Content.aspx?n=2716&amp;s=235514</a> ；統計表4、5 <a href="https://www.stat.gov.tw/News_Content.aspx?n=4580&amp;s=232642" target="_blank" rel="noopener">https://www.stat.gov.tw/News_Content.aspx?n=4580&amp;s=232642</a></td><td>113 年（2024），114-11-25 發布</td><td>政府資料開放授權條款－第1版（<a href="https://www.stat.gov.tw/cp.aspx?n=3164" target="_blank" rel="noopener">https://www.stat.gov.tw/cp.aspx?n=3164</a>）</td><td><b>預估</b>（由中位數、四分位數、十分位推估）</td></tr><tr><td><code>height</code></td><td>身高 ≥ 門檻的比例，按性別×年齡</td><td>S4 國健署委託「國民營養健康狀況變遷調查（106–109年）」成果報告，表 3.5.1（PDF 第 81 頁） <a href="https://crc.sfaa.gov.tw/Uploadfile/StatiscsKnowledge/34_20220629145208_2497642.pdf" target="_blank" rel="noopener">https://crc.sfaa.gov.tw/Uploadfile/StatiscsKnowledge/34_20220629145208_2497642.pdf</a></td><td>2017–2020 年調查（實測）</td><td>報告沒有標示授權條款；只引用統計數字並註明出處</td><td>平均值是官方數字；<b>標準差是預估</b></td></tr></table></div>
+<p><code>data.json</code> 的 <code>sources</code> 欄位存了上表的 S1–S4，每個區塊的 <code>source</code>、<code>data_year</code>、<code>estimated</code> 欄位也標好了，前端的「資料出處」區塊可以直接讀。</p>
+<h3>使用的原始數字（主計總處 113 年，萬元）</h3>
+<ul><li>全體十分位 D1–D9：33.0、38.1、43.2、48.7、<b>54.6</b>、62.8、75.3、95.9、133.6；全體 Q1／Q3：40.6／84.2</li><li>性別：男 中位數 58.5、Q1 42.6、Q3 93.5；女 中位數 51.2、Q1 39.0、Q3 74.3</li><li>年齡組（中位數／Q1／Q3）：&lt;25 38.1/30.2/49.1；25–29 52.1/40.3/70.7；30–39 58.1/43.0/86.2；40–49 62.0/44.0/99.5；50–64 57.9/42.3/98.3</li><li>性別×年齡中位數（男／女）：&lt;25 38.2/38.0；25–29 53.5/51.0；30–39 62.2/54.2；40–49 69.8/54.8；50–64 64.5/51.8</li><li>年齡×教育中位數（國中以下／高中職／專科大學／研究所）：&lt;25 37.9/37.0/38.3/35.1；25–29 43.0/43.1/52.1/81.7；30–39 43.6/46.7/58.4/102.3；40–49 44.5/49.5/67.3/125.7；50–64 45.6/51.2/71.9/136.6</li></ul>
+<h3>查過、但沒有或不能用的資料</h3>
+<ul><li>主計總處<b>沒有公布分性別的十分位</b>，也沒有「年薪 100 萬以上占比」→ 用下面第 3 節的方法推估。</li><li>薪資<b>沒有 5 歲年齡組</b>（只有 &lt;25、25–29、30–39、40–49、50–64）→ 30–34、35–39 共用 30–39 的數字，其他組以此類推。</li><li>國健署<b>沒有公布身高標準差</b>，年齡組也只有 19–44、45–64 → 標準差用預估值，20–44 歲共用 19–44 歲的平均。2021–2024 年新一期的調查報告（改由中研院辦理）還沒找到含身高的版本（未驗證）。</li><li>有一篇論文有 2013–2016 年的身高百分位常模：彭巧珍等（2023），《台灣營養學會雜誌》47(3)，<a href="https://www.airitilibrary.com/Article/Detail/P20220822001-N202404170004-00003" target="_blank" rel="noopener">https://www.airitilibrary.com/Article/Detail/P20220822001-N202404170004-00003</a> 。全文要付費，沒有使用，日後可以拿來校正標準差。</li><li><b>65 歲以上不做</b>：人力資源調查只有 65 歲以上合計的就業率（男 14%），套用到 65–69 歲會嚴重低估，所以年齡範圍限定在 20–64 歲。</li></ul>
+<h2>2. data.json 結構</h2>
+<pre>dims.sex      [&quot;男&quot;,&quot;女&quot;]
+dims.age      9 組：20~24歲 … 60~64歲
+dims.marital  [&quot;未婚&quot;,&quot;有偶&quot;,&quot;離婚&quot;,&quot;喪偶&quot;]   （有偶含同性婚姻；離婚、喪偶也是）
+dims.edu      [&quot;國小以下&quot;,&quot;國中&quot;,&quot;高中職&quot;,&quot;專科&quot;,&quot;大學&quot;,&quot;碩士&quot;,&quot;博士&quot;]（皆為「畢業」；原始分類見 dims.edu_raw）
+dims.county   [&quot;全國&quot;, 22 縣市…]
+pop.values[county]          扁平陣列，索引 = ((sex*9 + age)*4 + marital)*7 + edu
+employment.values[sex][age] 就業率
+income.thresholds           [30,40,50,60,80,100,120,150,200,300]（萬元／年）
+income.share[sex][age][edu][t]
+height.thresholds           [145,150,…,190]（cm）
+height.share[sex][age][t]</pre>
+<h2>3. 計算方法</h2>
+<h3>3.1 主公式</h3>
+<p>使用者選了：對象性別 s、年齡組集合 A、可接受的婚姻狀態集合 M、最低學歷 e₀、最低年薪 T（可不限）、最低身高 H（可不限）、縣市 c（預設全國）。</p>
+<pre>符合人數 = Σ_{a∈A} Σ_{m∈M} Σ_{e≥e₀}  pop[c,s,a,m,e] × 收入因子(s,a,e,T) × 身高因子(s,a,H)
+收入因子 = 1（不限）；否則 = employment[s][a] × income.share[s][a][e][T]
+身高因子 = 1（不限）；否則 = height.share[s][a][H]
+比例 = 符合人數 ÷ Σ_{a∈A} Σ_{所有 m,e} pop[c,s,a,m,e]（該性別、該年齡層的全部人口）</pre>
+<p>條件漏斗依序是：該性別年齡層全部人口 → ＋婚姻 → ＋學歷 → ＋收入 → ＋身高。每一步都是上面公式的部分加總（見 <code>calc.py</code> 的 <code>count()</code>）。</p>
+<h3>3.2 收入比例怎麼推估（income.share）</h3>
+<ol><li><b>格子的中位數</b>：<code>med = 年齡×教育中位數 × (性別×年齡中位數 ÷ 年齡中位數)</code>，也就是在對數上把「教育效果」和「性別效果」相加。</li><li><b>離散度</b>：以全體薪資分布為基準，算這一格比全體寬或窄多少。門檻在中位數以上用 Q3：<code>k = 0.8 × [ln(Q3_年齡/med_年齡) ÷ ln(84.2/54.6)] × [ln(Q3_性別/med_性別) ÷ ln(84.2/54.6)]</code>。門檻在中位數以下用 Q1：<code>k = [ln(med_年齡/Q1_年齡) ÷ ln(54.6/40.6)] × [ln(med_性別/Q1_性別) ÷ ln(54.6/40.6)]</code>。</li><li><b>換算等價門檻</b>：<code>y = 54.6 × exp( ln(T/med) ÷ k )</code>，意思是：這一格的人年薪 ≥ T 的比例，等於全體受僱員工年薪 ≥ y 的比例。</li><li><b>查全體分布</b>：把 D1–D9 轉成「常態分數 z 對 ln(薪資)」的點，例如 D8 的 z = Φ⁻¹(0.8) = 0.8416。在相鄰兩點之間線性內插 ln(y)，得到 z，比例 = 1 − Φ(z)。低於 D1 或高於 D9 時，用最後一段的斜率往外延伸。這樣做會保留官方十分位的真實形狀，特別是高薪的長尾。</li><li>就業率另外乘：<code>employment[s][a]</code> 處理「沒有工作的人沒有薪資」。</li></ol>
+<h3>3.3 身高比例（height.share）</h3>
+<p><code>1 − Φ((H − 平均) ÷ SD)</code>。平均值：20–44 歲用 19–44 歲組（男 172.0、女 159.5），45–64 歲用 45–64 歲組（男 168.2、女 156.5）。SD：男 6.0、女 5.5（<b>預估</b>）。</p>
+<h2>4. 假設：哪些條件獨立、哪些已經處理相關性</h2>
+<div class=tbl><table><tr><th>條件組合</th><th>處理方式</th><th>誤差方向</th></tr><tr><td>年齡×性別×婚姻×學歷×縣市</td><td>用內政部的同一張交叉表，<b>已經包含真實的相關性</b>，例如年輕人學歷較高、高學歷女性未婚比例較高</td><td>只有戶籍和實際居住地不同的誤差</td></tr><tr><td>收入×學歷、收入×年齡、收入×性別</td><td>用中位數模型處理（3.2 第 1 步）</td><td>年齡和教育在中位數表裡有一點重複計算；用第 5 節的校準修正</td></tr><tr><td>收入×婚姻</td><td><b>假設獨立</b>（主計總處沒有按婚姻分的薪資）</td><td>已婚男性收入通常比較高，所以「未婚男性高收入」的人數<b>可能高估</b>；女性方向不確定</td></tr><tr><td>收入×縣市</td><td><b>假設獨立</b>，各縣市都套用全國的分布</td><td>台北、新竹的高收入人數<b>低估</b>，偏鄉<b>高估</b>。v2 可以用新聞稿表7的縣市中位數修正</td></tr><tr><td>身高×其他所有條件</td><td><b>假設獨立</b></td><td>身高和收入、學歷有輕微正相關，所以同時選高身高和高收入時人數<b>可能低估</b>一點。同一個年齡組裡，年輕的人比較高，所以 20–29 歲的身高比例可能低估、40–44 歲可能高估</td></tr><tr><td>就業率×學歷、就業率×婚姻</td><td><b>假設獨立</b></td><td>高學歷的人就業率比較高，所以高學歷加收入門檻時人數<b>低估</b>；已婚女性的就業率比較低，所以未婚女性加收入門檻時人數<b>低估</b></td></tr></table></div>
+<h2>5. 誤差說明與校準</h2>
+<ul><li><b>離散度校準</b>：教育程度分格之後，格內的離散度應該比整個年齡組小。我們把 20–64 歲的格子用「人口×就業率」加權，算出各性別「年薪 ≥ 該性別 Q1／中位數／Q3」的比例，應該接近 75%／50%／25%。上半部離散度乘 0.8、下半部不縮小時，結果是：男 75.3%／54.1%／27.5%，女 73.2%／50.9%／25.0%。<b>中位數附近大約高估 1–4 個百分點</b>，原因是戶籍人口的年齡、教育組成和受僱員工不完全一樣。</li><li>這個模型推出的「20–64 歲就業男性年薪 ≥ 100 萬」約 24.6%、女性約 12.5%。和官方的全體 D8＝95.9 萬、D9＝133.6 萬相比數量級合理：全體約 19% 的人年薪 ≥ 100 萬，是內插的預估值。</li><li><b>薪資定義</b>：主計總處的「全年總薪資」包括經常性薪資和獎金，不包括執行業務所得、自營作業收入和投資收入。統計範圍是工業及服務業，不含公部門（政府機關、公立學校）、農林漁牧業。頁面上的「年收」要寫成「年薪（含獎金）」並註明這些範圍。</li><li><b>自營作業者</b>：就業率包含雇主和自營作業者，我們把受僱員工的薪資分布套用到他們身上（預估）。</li><li><b>身高 SD 敏感度</b>：男性 25–29 歲 ≥180 cm，SD 取 6.0 時是 9.1%；取 5.5 時是 7.3%，取 6.5 時是 10.9%。頁面要寫「粗估」。</li><li><b>人口是戶籍數</b>：不是實際居住人口。外籍人士不在戶籍統計內，但薪資統計裡有包含。</li><li>建議頁面的數字四捨五入到「約 X 萬人／約 Y,000 人」，比例到小數 1 位；小於 0.1% 時顯示「不到 0.1%」，不要顯示假精確的數字。</li></ul>
+<h2>6. 手算範例（已用 <code>python3 calc.py ... -v</code> 核對，結果一致）</h2>
+<h3>範例 1：找「30–34 歲、未婚、大學以上、年薪 ≥ 100 萬、身高 ≥ 180 的男性」（全國）</h3>
+<p><b>收入比例（男、30–39 歲薪資組、專科及大學）</b></p>
+<ol><li>med = 58.4 × (62.2 ÷ 58.1) = <b>62.52 萬</b></li><li>100 ≥ 62.52，所以用上半部：k = 0.8 × [ln(86.2/58.1) ÷ ln(84.2/54.6)] × [ln(93.5/58.5) ÷ ln(84.2/54.6)] = 0.8 × (0.3945 ÷ 0.4332) × (0.4689 ÷ 0.4332) = 0.8 × 0.9108 × 1.0826 = <b>0.7888</b></li><li>y = 54.6 × exp( ln(100/62.52) ÷ 0.7888 ) = 54.6 × exp(0.4697 ÷ 0.7888) = <b>99.03 萬</b></li><li>y 在 D8 (95.9, z=0.8416) 和 D9 (133.6, z=1.2816) 之間：z = 0.8416 + 0.4400 × ln(99.03/95.9) ÷ ln(133.6/95.9) = <b>0.8843</b> → 比例 = 1 − Φ(0.8843) = <b>18.83%</b></li><li>研究所同樣算法：med = 102.3 × 62.2/58.1 = 109.52 → 比例 <b>57.35%</b></li></ol>
+<p><b>身高比例</b>：(180 − 172.0) ÷ 6.0 = 1.333 → 1 − Φ(1.333) = <b>9.12%</b></p>
+<p><b>就業率</b>：男 30–34 歲 = <b>0.9368</b></p>
+<div class=tbl><table><tr><th>學歷</th><th>未婚人口</th><th>× 就業</th><th>× 收入</th><th>× 身高</th><th>= 人數</th></tr><tr><td>大學</td><td>303,162</td><td>0.9368</td><td>0.18827</td><td>0.09121</td><td>4,877</td></tr><tr><td>碩士</td><td>70,916</td><td>0.9368</td><td>0.57348</td><td>0.09121</td><td>3,475</td></tr><tr><td>博士</td><td>1,631</td><td>0.9368</td><td>0.57348</td><td>0.09121</td><td>80</td></tr><tr><td><b>合計</b></td><td></td><td></td><td></td><td></td><td><b>≈ 8,432</b></td></tr></table></div>
+<p>漏斗：全國 30–34 歲男性 823,739 → 未婚 558,853（67.8%）→ 大學以上 375,709（45.6%）→ 年薪 ≥ 100 萬 92,444（11.2%）→ 身高 ≥ 180 <b>8,432（1.02%）</b>。</p>
+<p>結果：<b>全台約 8,400 人，大約每 100 位 30–34 歲男性有 1 位</b>。</p>
+<h3>範例 2：找「25–29 歲、未婚、學歷不限、年薪 ≥ 50 萬、身高 ≥ 160 的女性」（全國）</h3>
+<p><b>收入比例（女、25–29 歲、專科及大學）</b></p>
+<ol><li>med = 52.1 × (51.0 ÷ 52.1) = <b>51.0 萬</b></li><li>50 &lt; 51.0，所以用下半部：k = [ln(52.1/40.3) ÷ ln(54.6/40.6)] × [ln(51.2/39.0) ÷ ln(54.6/40.6)] = 0.8668 × 0.9187 = <b>0.7964</b></li><li>y = 54.6 × exp( ln(50/51.0) ÷ 0.7964 ) = <b>53.26 萬</b></li><li>y 在 D4 (48.7, z=−0.2533) 和 D5 (54.6, z=0) 之間：z = −0.2533 + 0.2533 × ln(53.26/48.7) ÷ ln(54.6/48.7) = <b>−0.0551</b> → 比例 = 1 − Φ(−0.0551) = <b>52.20%</b></li></ol>
+<p><b>身高比例</b>：(160 − 159.5) ÷ 5.5 = 0.0909 → 1 − Φ(0.0909) = <b>46.38%</b></p>
+<p><b>就業率</b>：女 25–29 歲 = <b>0.8466</b></p>
+<div class=tbl><table><tr><th>學歷</th><th>未婚人口</th><th>收入比例</th><th>人數（× 0.8466 × 收入 × 0.46378）</th></tr><tr><td>國小以下</td><td>1,449</td><td>0.28479</td><td>162</td></tr><tr><td>國中</td><td>16,488</td><td>0.28479</td><td>1,844</td></tr><tr><td>高中職</td><td>88,274</td><td>0.28693</td><td>9,945</td></tr><tr><td>專科</td><td>17,892</td><td>0.52197</td><td>3,667</td></tr><tr><td>大學</td><td>406,958</td><td>0.52197</td><td>83,404</td></tr><tr><td>碩士</td><td>51,277</td><td>0.93891</td><td>18,903</td></tr><tr><td>博士</td><td>177</td><td>0.93891</td><td>65</td></tr><tr><td><b>合計</b></td><td>582,515</td><td></td><td><b>≈ 117,990</b></td></tr></table></div>
+<p>漏斗：全國 25–29 歲女性 717,522 → 未婚 582,515（81.2%）→ 年薪 ≥ 50 萬 254,409（35.5%）→ 身高 ≥ 160 <b>117,990（16.4%）</b>。</p>
+<p>同樣條件限定臺北市（戶籍）：63,326 → <b>11,547（18.2%）</b>。</p>
+<h3>範例 3（只列結果）</h3>
+<p>男、25–39 歲、未婚、大學以上、年薪 ≥ 100 萬、身高 ≥ 175。</p>
+<p>指令：<code>python3 calc.py --sex 男 --age 25~29歲 --age-to 35~39歲 --marital 未婚 --edu-min 大學 --income 100 --height 175</code></p>
+<div class=tbl><table><tr><th>步驟</th><th>剩餘人數</th><th>占起點比例</th></tr><tr><td>起點：全國 25–39 歲男性</td><td>2,405,682</td><td>100.000%</td></tr><tr><td>未婚</td><td>1,640,857</td><td>68.208%</td></tr><tr><td>大學以上</td><td>1,069,730</td><td>44.467%</td></tr><tr><td>年薪 ≥ 100 萬</td><td>202,079</td><td>8.400%</td></tr><tr><td>身高 ≥ 175</td><td><b>62,349</b></td><td><b>2.592%</b></td></tr></table></div>
+<p>（2026-11-28 修正：先前誤植為 63,349／2.63%，已改成 calc.py 的實際結果。）</p>
+<h2>7. 給產品部的實作提醒（T112707419b81）</h2>
+<ul><li>直接讀 <code>data.json</code>，照 <code>calc.py</code> 的 <code>count()</code> 寫 JS；用上面 3 個範例當單元測試（容許誤差 ±1 人）。</li><li>下拉選單的門檻值只能用 <code>income.thresholds</code>、<code>height.thresholds</code> 裡的值；年齡只能選 20–64 歲。</li><li>結果頁一定要放：資料出處（S1–S4 連結＋年份）、「收入與身高為粗估」說明、「年收＝全年總薪資（含獎金），工業及服務業受僱員工」的定義。</li><li>要重新產生資料：<code>python3 build_data.py</code>。人口每年 3 月更新：下載新年度的 <code>opendata1xxY051.zip</code>，用 <code>raw/agg_moi_village_to_county.py &lt;csv&gt; &lt;輸出&gt;</code> 加總後替換 raw 裡的 CSV。</li></ul>
+<a class="back" href="index.html">← 回到擇偶條件現實檢測器</a>
+<p><small>CCT｜Chin</small></p>
+</main></body></html>

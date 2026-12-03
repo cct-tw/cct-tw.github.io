@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>擇偶條件現實檢測器｜CCT</title>
+<meta name="description" content="你的擇偶條件，全台灣有幾個人符合？用內政部人口統計與主計總處薪資資料，選好性別、年齡、學歷、年薪、身高，馬上算出比例。免費、免註冊、不收集個人資料。">
+<meta property="og:title" content="擇偶條件現實檢測器：你的條件，全台有幾個人符合？">
+<meta property="og:description" content="選好年齡、學歷、年薪、身高，用政府開放資料算給你看。免費、免註冊、不收集個人資料。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCT">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:start（網址佔位由 deploy.sh 換成正式網址，見 ventures/_shared/DEPLOY.md） -->
+<link rel="canonical" href="https://cct-tw.github.io/mate-check/">
+<meta property="og:url" content="https://cct-tw.github.io/mate-check/">
+<meta property="og:image" content="https://cct-tw.github.io/mate-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="擇偶條件現實檢測器｜CCT">
+<meta name="twitter:image" content="https://cct-tw.github.io/mate-check/og.png">
+<!-- seo:end -->
+<meta name="theme-color" content="#b4235a">
+<link rel="stylesheet" href="style.css">
+<script>window.__mcErrors=[];addEventListener("error",function(e){window.__mcErrors.push(String(e.message||e))});</script>
+</head>
+<body>
+<main id="app">
+  <section class="hero">
+    <div class="hero-icon">💘🔍</div>
+    <h1>擇偶條件現實檢測器</h1>
+    <p class="tagline">你心中的理想對象，全台灣到底有幾位？<br>用政府開放資料，算給你看。</p>
+  </section>
+
+  <form id="form" class="panel" onsubmit="return false">
+    <div class="row">
+      <span class="lab">對象性別</span>
+      <div class="seg" id="sex">
+        <label><input type="radio" name="sex" value="男" checked><span>男生</span></label>
+        <label><input type="radio" name="sex" value="女"><span>女生</span></label>
+      </div>
+    </div>
+    <div class="row two">
+      <label class="field">年齡從<select id="age-from"></select></label>
+      <label class="field">到<select id="age-to"></select></label>
+    </div>
+    <div class="row">
+      <span class="lab">婚姻狀態（可複選）</span>
+      <div class="chips" id="marital">
+        <label><input type="checkbox" value="未婚" checked><span>未婚</span></label>
+        <label><input type="checkbox" value="離婚"><span>離婚</span></label>
+        <label><input type="checkbox" value="喪偶"><span>喪偶</span></label>
+      </div>
+    </div>
+    <label class="field">最低學歷<select id="edu"></select></label>
+    <label class="field">最低年薪（全年總薪資，含獎金）<select id="income"></select></label>
+    <label class="field">最低身高<select id="height"></select></label>
+    <label class="field">戶籍縣市<select id="county"></select></label>
+    <button id="btn-calc" class="btn primary big" type="button">開始檢測</button>
+    <p class="fineprint">所有計算都在你的手機／電腦裡完成，<b>不收集任何個人資料</b>，也不會記錄你選了什麼。</p>
+  </form>
+
+  <section id="result" hidden>
+    <div class="big-result">
+      <div class="pct" id="r-pct"></div>
+      <div class="cnt" id="r-cnt"></div>
+      <div class="onein" id="r-onein"></div>
+      <p class="comment" id="r-comment"></p>
+    </div>
+    <div class="panel">
+      <h3>條件漏斗</h3>
+      <ol id="funnel" class="funnel"></ol>
+      <p class="note">收入與身高是依官方摘要統計推估的<b>粗估</b>，誤差說明見<a href="method.html">計算方法</a>。</p>
+    </div>
+    <canvas id="card" width="1080" height="1350" aria-label="結果卡"></canvas>
+    <div class="end-actions">
+      <button id="btn-save" class="btn primary" type="button">存成圖片</button>
+      <button id="btn-copy" class="btn" type="button">複製分享文字</button>
+    </div>
+    <p id="save-hint" class="hint" hidden>手機如果沒有自動下載：長按下面的圖片 →「儲存圖片」。</p>
+    <img id="card-img" alt="結果卡圖片" hidden>
+    <p id="share-preview" class="share-preview"></p>
+    <button id="btn-again" class="btn ghost" type="button">換個條件再測一次</button>
+    <div class="monetize">
+      <a id="lnk-sponsor" class="mon-card" target="_blank" rel="noopener">☕ <b>請 Chin 喝杯咖啡</b><br><small>喜歡這個工具？贊助下一款</small></a>
+      <div id="more-games"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>資料來源</b>（政府開放資料）</p>
+    <ul id="sources"></ul>
+    <p id="license" class="fineprint">S1–S3 依〈<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款－第1版</a>〉利用（https://data.gov.tw/license）；S4 僅引用統計數字並註明出處。</p>
+    <p><a href="method.html">📐 計算方法、假設與誤差說明（含手算範例）</a></p>
+    <p class="fineprint">年薪＝主計總處「全年總薪資」（含獎金），範圍是工業及服務業受僱員工，不含公部門、農林漁牧業與投資所得。人口是戶籍數（114 年底），年齡限 20–64 歲。收入與身高為粗估，僅供娛樂參考。<br>CCT｜Chin</p>
+  </footer>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="xb-card.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

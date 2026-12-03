@@ -1,0 +1,493 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CCT//Tender Weekly Deadlines//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:行銷傳播標案週報 by CCT｜精選案截止日
+X-WR-CALDESC:每週精選行銷傳播類政府標案的截止日，每案 3
+  天前提醒。隨週報每週更新一次。判讀僅供參考，以招
+ 標文件為準；截止日如有更正，以採購網公告為準。資
+ 料來源：行政院公共工程委員會 政府電子採購網 https://w
+ eb.pcc.gov.tw（招標公告依著作權法第 9 條不得為著作權標
+ 的）；部分資料經 g0v 標案瀏覽 API 彙整。
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Asia/Taipei
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c761f0232758bcff@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261214T163000
+DTEND;TZID=Asia/Taipei:20261214T170000
+SUMMARY:【截止】2026年台灣國家形象美國地區推廣活動暨影
+ 片製作委託專業服務案（外交部）
+DESCRIPTION:截止投標：2026-12-14（一）17:00\n機關：外交部\n
+ 預算：NT$ 1\,600.0 萬\n決標方式：準用最有利標\n一句話判
+ 讀（看條件）：預算 1\,600 萬、履約到 2027-11-30，活動加
+ 影片製作要在美國執行；適合有美國在地執行團隊或合
+ 作夥伴的大型整合行銷公司，投標要附服務建議書 10 份
+ ，準備工作量大。\n判讀僅供參考，以招標文件為準；截
+ 止日如有更正，以採購網公告為準。\n官方原始公告：htt
+ ps://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE
+ zOTQwMjg\n案號：MOFA115223CE｜官方標案查詢頁：https://web.pcc.
+ gov.tw/prkms/tender/common/basic/readTenderBasic｜明細頁打不開時
+ ，請用案號在查詢頁搜尋\n出自《行銷傳播標案週報 by CC
+ T》第 2 期精選。\n資料來源：行政院公共工程委員會 政
+ 府電子採購網 https://web.pcc.gov.tw（招標公告依著作權法第
+  9 條不得為著作權標的）；部分資料經 g0v 標案瀏覽 API 
+ 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzEzOTQwMjg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：2026年台灣國家形象美國地區推廣活
+ 動暨影片製作委託專業服務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fec46361fdcd6e34@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261214T163000
+DTEND;TZID=Asia/Taipei:20261214T170000
+SUMMARY:【截止】2026年台灣國家形象日本地區推廣活動委託
+ 專業服務案（外交部）
+DESCRIPTION:截止投標：2026-12-14（一）17:00\n機關：外交部\n
+ 預算：NT$ 1\,300.0 萬\n決標方式：準用最有利標\n一句話判
+ 讀（看條件）：和美國案同日公告、同日截止，預算 1\,3
+ 00 萬，履約到 2027-11-30；適合在日本有活動執行經驗的代
+ 理商，熟悉日本市場的中型團隊可以留意得標廠商之後
+ 的在地執行分包機會。\n判讀僅供參考，以招標文件為準
+ ；截止日如有更正，以採購網公告為準。\n官方原始公告
+ ：https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzEzOTM5ODU\n案號：MOFA115222CE｜官方標案查詢頁：https://we
+ b.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic｜明細頁打不
+ 開時，請用案號在查詢頁搜尋\n出自《行銷傳播標案週報
+  by CCT》第 2 期精選。\n資料來源：行政院公共工程委員
+ 會 政府電子採購網 https://web.pcc.gov.tw（招標公告依著作
+ 權法第 9 條不得為著作權標的）；部分資料經 g0v 標案瀏
+ 覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzEzOTM5ODU
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：2026年台灣國家形象日本地區推廣活
+ 動委託專業服務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:354dd922ac641a80@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】2027台灣燈會主燈及燈會宣傳之多媒體影片
+ 製作案（交通部觀光署）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：交通部觀
+ 光署\n預算：NT$ 90.0 萬\n決標方式：參考最有利標精神\n
+ 一句話判讀（值得投）：台灣燈會的主燈與宣傳多媒體
+ 影片，預算 90 萬、截止 12/7；題材曝光度高、作品很適
+ 合放進作品集，適合有動態影像或 3D 動畫能力的影像工
+ 作室。\n判讀僅供參考，以招標文件為準；截止日如有更
+ 正，以採購網公告為準。\n官方原始公告：https://web.pcc.go
+ v.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDQzNDM\n案
+ 號：115111702｜官方標案查詢頁：https://web.pcc.gov.tw/prkms/ten
+ der/common/basic/readTenderBasic｜明細頁打不開時，請用案號在
+ 查詢頁搜尋\n出自《行銷傳播標案週報 by CCT》第 2 期精
+ 選。\n資料來源：行政院公共工程委員會 政府電子採購
+ 網 https://web.pcc.gov.tw（招標公告依著作權法第 9 條不得為
+ 著作權標的）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQzNDM
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：2027台灣燈會主燈及燈會宣傳之多媒
+ 體影片製作案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e4fc81e9e2383417@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】116年社群媒體FB粉絲專頁及LINE官方帳號維
+ 運推廣（南投縣政府）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：南投縣政
+ 府\n預算：NT$ 147.0 萬\n決標方式：參考最有利標精神\n一
+ 句話判讀（值得投）：南投縣政府一整年的 FB＋LINE 官方
+ 帳號維運，預算 147 萬，公告勾選為政策宣導；資格只要
+ 求合法登記，門檻低，適合小型社群代營運團隊。\n判讀
+ 僅供參考，以招標文件為準；截止日如有更正，以採購
+ 網公告為準。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryT
+ ender/query/searchTenderDetail?pkPmsMain=NzE0MDM3ODA\n案號：116-07-06-0
+ 01E｜官方標案查詢頁：https://web.pcc.gov.tw/prkms/tender/common/b
+ asic/readTenderBasic｜明細頁打不開時，請用案號在查詢頁搜
+ 尋\n出自《行銷傳播標案週報 by CCT》第 2 期精選。\n資料
+ 來源：行政院公共工程委員會 政府電子採購網 https://web.
+ pcc.gov.tw（招標公告依著作權法第 9 條不得為著作權標的
+ ）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM3ODA
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年社群媒體FB粉絲專頁及LINE官方
+ 帳號維運推廣
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adf26ffae215f370@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】116年網路圖卡美編設計開口契約（南投縣
+ 政府）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：南投縣政
+ 府\n預算：NT$ 64.0 萬\n決標方式：參考最有利標精神\n一
+ 句話判讀（值得投）：南投縣政府全年的網路圖卡美編
+ ，預算 64 萬、開口契約（依實際需求叫貨）；工作內容
+ 單純、門檻低，適合接政府圖卡的美編或設計工作室，
+ 可以和同機關的社群維運案一起評估。\n判讀僅供參考，
+ 以招標文件為準；截止日如有更正，以採購網公告為準
+ 。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryTender/query/sea
+ rchTenderDetail?pkPmsMain=NzE0MDM3NjY\n案號：116-07-06-002E｜官方標
+ 案查詢頁：https://web.pcc.gov.tw/prkms/tender/common/basic/readTender
+ Basic｜明細頁打不開時，請用案號在查詢頁搜尋\n出自《
+ 行銷傳播標案週報 by CCT》第 2 期精選。\n資料來源：行
+ 政院公共工程委員會 政府電子採購網 https://web.pcc.gov.tw
+ （招標公告依著作權法第 9 條不得為著作權標的）；部
+ 分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM3NjY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年網路圖卡美編設計開口契約
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cbc9eec52ef3e956@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261210T163000
+DTEND;TZID=Asia/Taipei:20261210T170000
+SUMMARY:【截止】116年僑務委員會Facebook、Instagram、X社群平
+ 臺營運與推廣行銷（僑務委員會）
+DESCRIPTION:截止投標：2026-12-10（四）17:00\n機關：僑務委員
+ 會\n預算：NT$ 280.0 萬\n決標方式：最有利標\n一句話判讀
+ （值得投）：三個平台全年經營，預算 280 萬，採最有利
+ 標；對象是海外僑胞，多語內容和跨時區社群經營能力
+ 是加分項。\n判讀僅供參考，以招標文件為準；截止日如
+ 有更正，以採購網公告為準。\n官方原始公告：https://web.
+ pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDQzOTU\
+ n案號：1150130140C｜官方標案查詢頁：https://web.pcc.gov.tw/prk
+ ms/tender/common/basic/readTenderBasic｜明細頁打不開時，請用案
+ 號在查詢頁搜尋\n出自《行銷傳播標案週報 by CCT》第 2 
+ 期精選。\n資料來源：行政院公共工程委員會 政府電子
+ 採購網 https://web.pcc.gov.tw（招標公告依著作權法第 9 條不
+ 得為著作權標的）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQzOTU
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年僑務委員會Facebook、Instagram、X
+ 社群平臺營運與推廣行銷
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:144daf9bdd350e7c@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261209T083000
+DTEND;TZID=Asia/Taipei:20261209T090000
+SUMMARY:【截止】116年社群媒體維護營運委託專業服務案（
+ 交通部公路局）
+DESCRIPTION:截止投標：2026-12-09（三）09:00\n機關：交通部公
+ 路局\n預算：NT$ 133.7 萬\n決標方式：參考最有利標精神\n
+ 一句話判讀（值得投）：交通部公路局的社群維護營運
+ ，預算約 134 萬，履約到 117/3/21，公告勾選為政策宣導；
+ 交通安全和公路服務是固定題材，適合有政府宣導社群
+ 經驗的團隊。\n判讀僅供參考，以招標文件為準；截止日
+ 如有更正，以採購網公告為準。\n官方原始公告：https://w
+ eb.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDM4N
+ Dg\n案號：115081｜官方標案查詢頁：https://web.pcc.gov.tw/prkms
+ /tender/common/basic/readTenderBasic｜明細頁打不開時，請用案
+ 號在查詢頁搜尋\n出自《行銷傳播標案週報 by CCT》第 2 
+ 期精選。\n資料來源：行政院公共工程委員會 政府電子
+ 採購網 https://web.pcc.gov.tw（招標公告依著作權法第 9 條不
+ 得為著作權標的）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM4NDg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年社群媒體維護營運委託專業服
+ 務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:1eec6d7b0d282303@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261214T163000
+DTEND;TZID=Asia/Taipei:20261214T170000
+SUMMARY:【截止】「116年度南部院區社群平臺經營管理暨網
+ 路廣告投放」藝文採購案（國立故宮博物院）
+DESCRIPTION:截止投標：2026-12-14（一）17:00\n機關：國立故宮
+ 博物院\n預算：NT$ 230.0 萬\n決標方式：準用最有利標\n一
+ 句話判讀（值得投）：故宮南部院區的社群經營加網路
+ 廣告投放，預算 230 萬；營業項目要有電子資訊供應服務
+ 、一般廣告服務、藝文服務等其中一項，適合有藝文或
+ 博物館社群作品、也會操作廣告投放的團隊。\n判讀僅供
+ 參考，以招標文件為準；截止日如有更正，以採購網公
+ 告為準。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryTender/
+ query/searchTenderDetail?pkPmsMain=NzE0MDQ2Njc\n案號：NPM115137｜官
+ 方標案查詢頁：https://web.pcc.gov.tw/prkms/tender/common/basic/read
+ TenderBasic｜明細頁打不開時，請用案號在查詢頁搜尋\n出
+ 自《行銷傳播標案週報 by CCT》第 2 期精選。\n資料來源
+ ：行政院公共工程委員會 政府電子採購網 https://web.pcc.go
+ v.tw（招標公告依著作權法第 9 條不得為著作權標的）；
+ 部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQ2Njc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：「116年度南部院區社群平臺經營管
+ 理暨網路廣告投放」藝文採購案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e4239c92ae0ff34b@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261211T083000
+DTEND;TZID=Asia/Taipei:20261211T090000
+SUMMARY:【截止】「桃園市政府都市發展局116年度政策和網
+ 路社群行銷」委託專業服務案（桃園市政府工務局）
+DESCRIPTION:截止投標：2026-12-11（五）09:00\n機關：桃園市政
+ 府工務局\n預算：NT$ 500.0 萬\n決標方式：準用最有利標\n
+ 一句話判讀（值得投）：預算 500 萬的年度政策溝通加社
+ 群行銷，營業項目要有資訊服務、廣告、設計、出版、
+ 廣播電視或藝文業其中一項；都市計畫題材比較硬，擅
+ 長把政策轉成好懂內容的團隊有優勢。\n判讀僅供參考，
+ 以招標文件為準；截止日如有更正，以採購網公告為準
+ 。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryTender/query/sea
+ rchTenderDetail?pkPmsMain=NzE0MDQ3MjE\n案號：1151126-7｜官方標案
+ 查詢頁：https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBas
+ ic｜明細頁打不開時，請用案號在查詢頁搜尋\n出自《行
+ 銷傳播標案週報 by CCT》第 2 期精選。\n資料來源：行政
+ 院公共工程委員會 政府電子採購網 https://web.pcc.gov.tw（
+ 招標公告依著作權法第 9 條不得為著作權標的）；部分
+ 資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQ3MjE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：「桃園市政府都市發展局116年度政
+ 策和網路社群行銷」委託專業服務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:21542a011b6b7658@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】116年度加強新媒體農業傳播計畫（農業部
+ ）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：農業部\n
+ 預算：NT$ 400.0 萬\n決標方式：最有利標\n一句話判讀（值
+ 得投）：農業部的年度新媒體傳播，預算 400 萬，採公開
+ 招標、最有利標，公告勾選為政策宣導；適合有農業或
+ 食農題材內容產能的新媒體團隊，其他資格要看附加說
+ 明欄。\n判讀僅供參考，以招標文件為準；截止日如有更
+ 正，以採購網公告為準。\n官方原始公告：https://web.pcc.go
+ v.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDQxMTk\n案
+ 號：11568T｜官方標案查詢頁：https://web.pcc.gov.tw/prkms/tender
+ /common/basic/readTenderBasic｜明細頁打不開時，請用案號在查
+ 詢頁搜尋\n出自《行銷傳播標案週報 by CCT》第 2 期精選
+ 。\n資料來源：行政院公共工程委員會 政府電子採購網 h
+ ttps://web.pcc.gov.tw（招標公告依著作權法第 9 條不得為著
+ 作權標的）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQxMTk
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年度加強新媒體農業傳播計畫
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2caa9d093f5d05fb@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261214T163000
+DTEND;TZID=Asia/Taipei:20261214T170000
+SUMMARY:【截止】116年屏東縣數位社群平台今天好屏友維運
+ 計畫委託專業服務案（屏東縣政府）
+DESCRIPTION:截止投標：2026-12-14（一）17:00\n機關：屏東縣政
+ 府\n預算：NT$ 270.0 萬\n決標方式：準用最有利標\n一句話
+ 判讀（值得投）：屏東縣政府既有社群平台「今天好屏
+ 友」的年度維運，預算 270 萬，履約到 117/1/31；接手既有
+ 帳號要先研究過去的內容風格與成效，熟悉南部在地議
+ 題的團隊比較有優勢。\n判讀僅供參考，以招標文件為準
+ ；截止日如有更正，以採購網公告為準。\n官方原始公告
+ ：https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM5MDY\n案號：C1151127-2｜官方標案查詢頁：https://web.
+ pcc.gov.tw/prkms/tender/common/basic/readTenderBasic｜明細頁打不開
+ 時，請用案號在查詢頁搜尋\n出自《行銷傳播標案週報 by
+  CCT》第 2 期精選。\n資料來源：行政院公共工程委員會 
+ 政府電子採購網 https://web.pcc.gov.tw（招標公告依著作權法
+ 第 9 條不得為著作權標的）；部分資料經 g0v 標案瀏覽 AP
+ I 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM5MDY
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年屏東縣數位社群平台今天好屏
+ 友維運計畫委託專業服務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dc9e02bf003f4d31@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261210T163000
+DTEND;TZID=Asia/Taipei:20261210T170000
+SUMMARY:【截止】116年臺中市政行銷雜誌廣告採購案（臺中
+ 市政府新聞局）
+DESCRIPTION:截止投標：2026-12-10（四）17:00\n機關：臺中市政
+ 府新聞局\n預算：NT$ 250.0 萬\n決標方式：準用最有利標\n
+ 一句話判讀（看條件）：市政宣導的雜誌廣告採購，預
+ 算 250 萬，營業項目限出版事業（J3）或廣告業（I4）；
+ 比的是雜誌通路和版面規劃，適合有雜誌媒體資源的代
+ 理或出版業者。\n判讀僅供參考，以招標文件為準；截止
+ 日如有更正，以採購網公告為準。\n官方原始公告：https:
+ //web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MD
+ QwNTk\n案號：202611260962｜官方標案查詢頁：https://web.pcc.gov
+ .tw/prkms/tender/common/basic/readTenderBasic｜明細頁打不開時，
+ 請用案號在查詢頁搜尋\n出自《行銷傳播標案週報 by CCT
+ 》第 2 期精選。\n資料來源：行政院公共工程委員會 政
+ 府電子採購網 https://web.pcc.gov.tw（招標公告依著作權法第
+  9 條不得為著作權標的）；部分資料經 g0v 標案瀏覽 API 
+ 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQwNTk
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年臺中市政行銷雜誌廣告採購案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:55cd6bcf5d381493@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】116年多元文化類節目製播計畫案（國立教
+ 育廣播電臺）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：國立教育
+ 廣播電臺\n預算：NT$ 235.2 萬\n決標方式：參考最有利標精
+ 神\n一句話判讀（值得投）：國立教育廣播電臺的全年節
+ 目製播，預算約 235 萬；資格開放自然人，適合有廣播或
+  Podcast 製作經驗、熟悉新住民或多元文化題材的製作人
+ 。同日還有兒少類、音樂類節目案，可以一起看。\n判讀
+ 僅供參考，以招標文件為準；截止日如有更正，以採購
+ 網公告為準。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryT
+ ender/query/searchTenderDetail?pkPmsMain=NzEzOTgxMjg\n案號：116-02105
+ ｜官方標案查詢頁：https://web.pcc.gov.tw/prkms/tender/common/basi
+ c/readTenderBasic｜明細頁打不開時，請用案號在查詢頁搜尋
+ \n出自《行銷傳播標案週報 by CCT》第 2 期精選。\n資料來
+ 源：行政院公共工程委員會 政府電子採購網 https://web.pcc
+ .gov.tw（招標公告依著作權法第 9 條不得為著作權標的）
+ ；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzEzOTgxMjg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年多元文化類節目製播計畫案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3844bcf721b2f93d@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T170000
+DTEND;TZID=Asia/Taipei:20261207T173000
+SUMMARY:【截止】116年度《金門季刊》編印與發行專業服務
+ 案（金門縣採購招標所）
+DESCRIPTION:截止投標：2026-12-07（一）17:30\n機關：金門縣採
+ 購招標所\n預算：NT$ 105.0 萬\n決標方式：參考最有利標精
+ 神\n一句話判讀（值得投）：金門季刊的全年編印發行，
+ 預算 105 萬、截止 12/7；適合有地方刊物編採、攝影和印
+ 刷管理能力的出版或內容團隊，離島題材需要估好採訪
+ 差旅成本。\n判讀僅供參考，以招標文件為準；截止日如
+ 有更正，以採購網公告為準。\n官方原始公告：https://web.
+ pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDQxMjA\
+ n案號：N115220630175｜官方標案查詢頁：https://web.pcc.gov.tw/p
+ rkms/tender/common/basic/readTenderBasic｜明細頁打不開時，請用
+ 案號在查詢頁搜尋\n出自《行銷傳播標案週報 by CCT》第 2
+  期精選。\n資料來源：行政院公共工程委員會 政府電子
+ 採購網 https://web.pcc.gov.tw（招標公告依著作權法第 9 條不
+ 得為著作權標的）；部分資料經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDQxMjA
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：116年度《金門季刊》編印與發行專
+ 業服務案
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f073eea34d2e73ea@cct-tender
+DTSTAMP:20261130T132356Z
+DTSTART;TZID=Asia/Taipei:20261207T163000
+DTEND;TZID=Asia/Taipei:20261207T170000
+SUMMARY:【截止】2027櫻花勇士自行車活動（桃園市政府風景
+ 區管理處）
+DESCRIPTION:截止投標：2026-12-07（一）17:00\n機關：桃園市政
+ 府風景區管理處\n預算：NT$ 200.0 萬\n決標方式：準用最有
+ 利標\n一句話判讀（值得投）：桃園復興區的自行車活動
+ ，預算 200 萬，履約到 116/4/16，是短期型的活動執行案；
+ 適合有戶外賽事或運動活動執行經驗的活動公司，山區
+ 場地的交通與安全規劃會是評選重點。\n判讀僅供參考，
+ 以招標文件為準；截止日如有更正，以採購網公告為準
+ 。\n官方原始公告：https://web.pcc.gov.tw/tps/QueryTender/query/sea
+ rchTenderDetail?pkPmsMain=NzE0MDM2NTE\n案號：11609｜官方標案查詢
+ 頁：https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic｜
+ 明細頁打不開時，請用案號在查詢頁搜尋\n出自《行銷傳
+ 播標案週報 by CCT》第 2 期精選。\n資料來源：行政院公
+ 共工程委員會 政府電子採購網 https://web.pcc.gov.tw（招標
+ 公告依著作權法第 9 條不得為著作權標的）；部分資料
+ 經 g0v 標案瀏覽 API 彙整。
+URL:https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMa
+ in=NzE0MDM2NTE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P3D
+DESCRIPTION:3 天後截止：2027櫻花勇士自行車活動
+END:VALARM
+END:VEVENT
+END:VCALENDAR

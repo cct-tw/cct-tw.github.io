@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cct-tw.github.io/sitemap.xml
