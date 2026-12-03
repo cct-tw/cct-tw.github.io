@@ -2,7 +2,7 @@
 window.NF_CONFIG = {
   // 「請 Chin 喝杯咖啡」贊助連結（Portaly，等股東開通後填入真網址）。
   // 空字串＝贊助卡整張隱藏（QA F7：沒有真網址前不能讓使用者點到 404）。
-  sponsorUrl: "",
+  sponsorUrl: "https://portaly.cc/cct88",
   // 「再玩一款」：CCT 遊戲站互相推薦。相對路徑在部署後是 /xiaobian/、/mate-check/
   moreGames: [
     { title: "小編人生模擬器", desc: "抽到職場籤了？來看看你當小編會走到哪個結局（13 種）", url: "../xiaobian/" },

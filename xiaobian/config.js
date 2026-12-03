@@ -1,7 +1,7 @@
 // 站台設定：上線前由股東／行銷部填入真實網址。空字串＝不顯示該連結。
 window.XB_CONFIG = {
   // 「請 Chin 喝杯咖啡」贊助連結（Portaly，等股東開通後填入）。目前空字串＝卡片不顯示
-  sponsorUrl: "",
+  sponsorUrl: "https://portaly.cc/cct88",
   // R1「2027 小編行事曆」導流：CCT 站內介紹頁（部署後是 /calendar/，有免費版下載與購買連結）
   r1Url: "../calendar/",
   // 「再玩一款」：CCT 遊戲站互相推薦。相對路徑在部署後是 /mate-check/、/name-fortune/

@@ -4,9 +4,9 @@ window.CCT_SITE = {
   // deploy.sh 會用它產生 canonical、og:url、og:image 絕對網址與 sitemap.xml；空字串＝略過（會警告）
   baseUrl: "https://cct-tw.github.io",
   // R1 付費版《2027 台灣小編行事曆》Portaly 商品頁【佔位，等股東開 Portaly】
-  calendarBuyUrl: "https://portaly.cc/PLACEHOLDER",
+  calendarBuyUrl: "https://portaly.cc/cct88/product/e8OEDXSUJ1Jk8pdJ9dSt",
   // 「請 Chin 喝杯咖啡」贊助頁【佔位】
-  sponsorUrl: "https://portaly.cc/PLACEHOLDER",
+  sponsorUrl: "https://portaly.cc/cct88",
   // 流量統計（見 ventures/_shared/analytics-options.md）。預設空＝不送任何資料。
   //   provider: "goatcounter"，code: "<你的代號>"（會送到 https://<code>.goatcounter.com/count）
   //   provider: "cloudflare"， token: "<Cloudflare Web Analytics token>"

@@ -1,7 +1,7 @@
 // 站台設定：上線前由股東／行銷部填入。空字串＝不顯示該連結。
 window.MC_CONFIG = {
   // 「請 Chin 喝杯咖啡」贊助連結（Portaly，等股東開通）。空字串＝贊助卡隱藏（QA 11-30 F7：沒有真網址前不可連到佔位／404）
-  sponsorUrl: "",
+  sponsorUrl: "https://portaly.cc/cct88",
   // 站內其他遊戲（CCT 遊戲站互相推薦）。相對路徑在部署後是 /xiaobian/
   moreGames: [
     { title: "小編人生模擬器", desc: "從實習小編到行銷總監，13 種結局", url: "../xiaobian/" },
