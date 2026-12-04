@@ -22,6 +22,17 @@
 <!-- seo:end -->
 <meta name="theme-color" content="#9a3412">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 窄螢幕：表格保持可讀寬度，由外層容器橫向捲動（720px 以上桌機版不受影響） */
+@media (max-width:719px){
+.table-scroll table{min-width:760px}
+.table-scroll th:nth-child(-n+5),.table-scroll td:nth-child(4),.table-scroll td:nth-child(5){white-space:nowrap}
+.table-scroll th:nth-child(1){width:18%}
+.table-scroll th:nth-child(2){width:14%}
+.table-scroll th:nth-child(3){width:26%}
+.table-scroll th:nth-child(6){width:25%}
+}
+</style>
 <script src="../../site-config.js"></script>
 </head>
 <body>
@@ -42,7 +53,7 @@
 
 <h2>可以查看的公開窗口（16 個）</h2>
 <p>「收不收」欄位只依官方頁文字整理；官方頁沒寫的標「未驗證」。</p>
-<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+<div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">
 <table>
 <thead><tr><th>媒體／平台</th><th>類型</th><th>收企業新聞稿？</th><th>來源</th><th>查核日期</th><th>備註</th></tr></thead>
 <tbody>
