@@ -25,6 +25,21 @@
     } catch (_) {}
   }
 
+  // 頁面瀏覽（GoatCounter 的「頁面」，不是事件）：遊戲頁不載入 count.js，所以載入時自己送一次。
+  // 只送頁面路徑（不含 ?seed=／?r= 等參數）與來源網站，不送任何作答內容；統計關閉時不送。
+  function pageview() {
+    const a = CFG.analytics || {};
+    try {
+      if (window.MC_AUTOTEST) return;
+      if (location.protocol === "file:") return;
+      if (a.provider === "goatcounter" && a.endpoint) {
+        const u = `${a.endpoint}?p=${encodeURIComponent(location.pathname)}&t=${encodeURIComponent(document.title)}&r=${encodeURIComponent(document.referrer)}`;
+        navigator.sendBeacon ? navigator.sendBeacon(u) : fetch(u, { mode: "no-cors" });
+      }
+    } catch (_) {}
+  }
+  setTimeout(pageview, 0);
+
   function toast(msg) {
     const t = $("toast");
     t.textContent = msg;

@@ -26,7 +26,9 @@ a.btn.s{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 <script>
 // GitHub Pages 專案站的網址是 https://<帳號>.github.io/<repo>/，根目錄要多一層
 (function(){var b="/";if(/\.github\.io$/.test(location.hostname)){var s=location.pathname.split("/")[1];if(s)b="/"+s+"/";}
-document.getElementById("home").href=b;document.getElementById("game").href=b+"xiaobian/";})();
+document.getElementById("home").href=b;document.getElementById("game").href=b+"xiaobian/";
+// 404 也要算流量（看哪些壞連結被點到）：網址深度不固定，所以用絕對路徑載入全站設定
+var sc=document.createElement("script");sc.src=b+"site-config.js";document.head.appendChild(sc);})();
 </script>
 </body>
 </html>
