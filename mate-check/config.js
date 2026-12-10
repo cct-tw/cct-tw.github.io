@@ -11,5 +11,7 @@ window.MC_CONFIG = {
   siteUrl: "https://cct-tw.github.io/mate-check/",
   // 隱私友善的流量統計【佔位】：provider "" ＝ 不送任何資料（預設）；可改 "goatcounter"／"plausible"
   // 只記事件名稱（calc / share_image / share_text / sponsor_click / more_click），不記使用者選的條件、不用 cookie。
-  analytics: { provider: "", endpoint: "", domain: "" },
+  //   provider: "abacus"，     endpoint: "https://abacus.jasoncameron.dev/hit/<namespace>"（免帳號過渡計數；由 set_analytics.py --abacus 填入）
+  // analytics 必須維持單行：set_analytics.py 靠它切換。
+  analytics: { provider: "abacus", endpoint: "https://abacus.jasoncameron.dev/hit/cct-tw-0dr9bf", domain: "" },
 };

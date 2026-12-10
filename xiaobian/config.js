@@ -16,5 +16,7 @@ window.XB_CONFIG = {
   //   provider: "goatcounter"，endpoint: "https://<code>.goatcounter.com/count"
   //   provider: "plausible"，  domain: "<你的網域>"
   // 只記事件名稱（start / finish / ending_<id> / share_* / sponsor_click / r1_click / more_click），不記個資、不用 cookie。
-  analytics: { provider: "", endpoint: "", domain: "" },
+  //   provider: "abacus"，     endpoint: "https://abacus.jasoncameron.dev/hit/<namespace>"（免帳號過渡計數；由 set_analytics.py --abacus 填入）
+  // analytics 必須維持單行：set_analytics.py 靠它切換。
+  analytics: { provider: "abacus", endpoint: "https://abacus.jasoncameron.dev/hit/cct-tw-0dr9bf", domain: "" },
 };

@@ -25,6 +25,27 @@
     },
   };
 
+  // Abacus 免帳號計數（過渡方案，見 ventures/_shared/analytics-noaccount.md）：
+  // GET <endpoint>/<遊戲>.<事件>.<台灣日期>，只送固定格式的 key；不送網址參數、作答內容、名字、完整來源網址。file: 不送。
+  const AB_GAME = "xiaobian";
+  function abacusHit(a, key) {
+    if (location.protocol === "file:") return;
+    const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
+    const k = `${AB_GAME}.${key}.${day}`.replace(/[^A-Za-z0-9_.-]/g, "_").slice(0, 64);
+    fetch(`${a.endpoint.replace(/\/+$/, "")}/${k}`, { mode: "no-cors", keepalive: true }).catch(() => {});
+  }
+  // 來源只分固定桶（threads/facebook/instagram/line/google/ptt/dcard/direct/internal/other），不送網址
+  function refBucket(r) {
+    let h = "";
+    try { h = r ? new URL(r).hostname.toLowerCase() : ""; } catch (_) { return "other"; }
+    if (!h) return "direct";
+    if (h === location.hostname) return "internal";
+    const rules = [["threads", /(^|\.)threads\.(net|com)$/], ["facebook", /(^|\.)(facebook\.com|fb\.com|fb\.me)$/], ["instagram", /(^|\.)instagram\.com$/],
+      ["line", /(^|\.)line\.me$/], ["google", /(^|\.)google\.[a-z.]+$/], ["ptt", /(^|\.)ptt\.cc$/], ["dcard", /(^|\.)dcard\.tw$/]];
+    for (const [b, re] of rules) if (re.test(h)) return b;
+    return "other";
+  }
+
   // 隱私友善流量統計（佔位）：預設不送任何資料，只記事件名稱，不記個資
   function track(name) {
     const a = CFG.analytics || {};
@@ -33,6 +54,8 @@
       if (a.provider === "goatcounter" && a.endpoint) {
         const u = `${a.endpoint}?p=${encodeURIComponent("/event/" + name)}&e=true&t=${encodeURIComponent(name)}`;
         navigator.sendBeacon ? navigator.sendBeacon(u) : fetch(u, { mode: "no-cors" });
+      } else if (a.provider === "abacus" && a.endpoint) {
+        abacusHit(a, name);
       } else if (a.provider === "plausible" && a.domain) {
         fetch("https://plausible.io/api/event", {
           method: "POST",
@@ -54,6 +77,9 @@
       if (a.provider === "goatcounter" && a.endpoint) {
         const u = `${a.endpoint}?p=${encodeURIComponent(location.pathname)}&t=${encodeURIComponent(document.title)}&r=${encodeURIComponent(document.referrer)}`;
         navigator.sendBeacon ? navigator.sendBeacon(u) : fetch(u, { mode: "no-cors" });
+      } else if (a.provider === "abacus" && a.endpoint) {
+        abacusHit(a, "pv");
+        abacusHit(a, "ref_" + refBucket(document.referrer));
       }
     } catch (_) {}
   }
